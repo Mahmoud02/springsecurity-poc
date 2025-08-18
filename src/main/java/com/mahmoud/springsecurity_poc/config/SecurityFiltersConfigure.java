@@ -1,0 +1,30 @@
+package com.mahmoud.springsecurity_poc.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+import static org.springframework.security.config.Customizer.withDefaults;
+
+@Configuration
+public class SecurityFiltersConfigure {
+
+    /*
+     * This method configures the security filter chain for the application.
+     * It sets up HTTP Basic authentication and requires authentication for all requests.
+     * The 'withDefaults()' method is used to apply default configurations for HTTP Basic authentication.
+     * The 'authorizeHttpRequests' method is used to specify that any request must be authenticated.
+     * The 'anyRequest().authenticated()' line ensures that all requests to the application require
+     */
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .httpBasic(withDefaults())
+            .authorizeHttpRequests(authz -> authz
+                .anyRequest().authenticated()
+            );
+        return http.build();
+    }
+}
