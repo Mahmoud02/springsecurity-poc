@@ -7,9 +7,17 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
+
 @Configuration
 public class SecurityFiltersConfigure {
 
+    
+    
+    private final CustomAuthenticationProviderWrongImpl customAuthenticationProvider;
+    
+    public SecurityFiltersConfigure(CustomAuthenticationProviderWrongImpl customAuthenticationProvider) {
+        this.customAuthenticationProvider = customAuthenticationProvider;
+    }
     /*
      * This method configures the security filter chain for the application.
      * It sets up HTTP Basic authentication and requires authentication for all requests.
@@ -22,9 +30,10 @@ public class SecurityFiltersConfigure {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+            .authenticationProvider(customAuthenticationProvider)
             .httpBasic(withDefaults())
             .authorizeHttpRequests(authz -> authz
-                .anyRequest().permitAll()
+                .anyRequest().authenticated()
             );
         return http.build();
     }
