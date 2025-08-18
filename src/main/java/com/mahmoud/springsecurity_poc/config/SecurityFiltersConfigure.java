@@ -15,7 +15,8 @@ public class SecurityFiltersConfigure {
      * It sets up HTTP Basic authentication and requires authentication for all requests.
      * The 'withDefaults()' method is used to apply default configurations for HTTP Basic authentication.
      * The 'authorizeHttpRequests' method is used to specify that any request must be authenticated.
-     * The 'anyRequest().authenticated()' line ensures that all requests to the application require
+     * * Note: This configuration allows all requests to be authenticated, which is suitable for development
+     * and testing purposes. In a production environment, you might want to restrict access to certain
      */
 
     @Bean
@@ -23,7 +24,7 @@ public class SecurityFiltersConfigure {
         http
             .httpBasic(withDefaults())
             .authorizeHttpRequests(authz -> authz
-                .anyRequest().authenticated()
+                .anyRequest().permitAll()
             );
         return http.build();
     }
