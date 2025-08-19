@@ -33,6 +33,8 @@ public class SecurityFiltersConfigure {
             .authenticationProvider(customAuthenticationProvider)
             .httpBasic(withDefaults())
             .authorizeHttpRequests(authz -> authz
+                .requestMatchers("/api/v1/users").hasAuthority("ADMIN")
+                .requestMatchers("/api/v1/clients").hasAuthority("CLIENT")
                 .anyRequest().authenticated()
             );
         return http.build();
