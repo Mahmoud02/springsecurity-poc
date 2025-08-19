@@ -13,9 +13,9 @@ public class SecurityFiltersConfigure {
 
     
     
-    private final CustomAuthenticationProviderWrongImpl customAuthenticationProvider;
+    private final CustomAuthenticationProvider customAuthenticationProvider;
     
-    public SecurityFiltersConfigure(CustomAuthenticationProviderWrongImpl customAuthenticationProvider) {
+    public SecurityFiltersConfigure(CustomAuthenticationProvider customAuthenticationProvider) {
         this.customAuthenticationProvider = customAuthenticationProvider;
     }
     /*

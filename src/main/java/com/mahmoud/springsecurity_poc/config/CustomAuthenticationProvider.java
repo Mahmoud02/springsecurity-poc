@@ -2,15 +2,27 @@ package com.mahmoud.springsecurity_poc.config;
 
 import java.util.Arrays;
 
+import org.springframework.boot.autoconfigure.security.SecurityProperties.User;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
-public class CustomAuthenticationProviderWrongImpl implements AuthenticationProvider {
+public class CustomAuthenticationProvider implements AuthenticationProvider {
+
+    private final UserDetailsService userDetailsService;
+    private final PasswordEncoder passwordEncoder;
+    public CustomAuthenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+        this.userDetailsService = userDetailsService;
+        this.passwordEncoder = passwordEncoder;
+    }
+    
+
 
     /**
      * This method is used to authenticate the user based on the provided username and password.
@@ -23,15 +35,17 @@ public class CustomAuthenticationProviderWrongImpl implements AuthenticationProv
      */
     @Override
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
-
         String username = authentication.getName();
         String password = authentication.getCredentials().toString();
 
-        if ("belal".equals(username) && "123".equals(password)) { 
-            return new UsernamePasswordAuthenticationToken(username, password, Arrays.asList());
+        var user = userDetailsService.loadUserByUsername(username);
+
+        // Use passwordEncoder.matches to handle {noop} and other encodings
+        if (user.getUsername().equals(username) && passwordEncoder.matches(password, user.getPassword())) {
+            return new UsernamePasswordAuthenticationToken(username, password, user.getAuthorities());
         }
 
-        throw new AuthenticationCredentialsNotFoundException("Error in authentication!");    
+        throw new AuthenticationCredentialsNotFoundException("Error in authentication!");
     }
 
     /**
