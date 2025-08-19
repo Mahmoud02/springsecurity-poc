@@ -1,37 +1,37 @@
 package com.mahmoud.springsecurity_poc.entity;
 
-import java.util.Collection;
-import java.util.List;
-
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
 @Entity
-public class User implements UserDetails {
-    
+public class User  {
+
     @Id
     private int id;
     private String username;
     private String password;
     private String authority;
 
-    @Override
-    public String getUsername() {
-        return this.username;
+    public User(String username, String password, String authority) {
+        this.username = username;
+        this.password = password;
+        this.authority = authority;
     }
-    @Override
+    
+    public int getId() {
+        return id;
+    }
+
     public String getPassword() {
-        return this.password;
+        return password;
     }
+    public String getUsername() {
+        return username;
+    }
+
     public String getAuthority() {
-        return this.authority;
+        return authority;
     }
- 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(() -> this.authority);
-    }
+           
 }
