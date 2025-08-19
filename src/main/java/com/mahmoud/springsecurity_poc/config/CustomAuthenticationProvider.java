@@ -6,18 +6,14 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
 public class CustomAuthenticationProvider implements AuthenticationProvider {
 
-    private final UserDetailsService userDetailsService;
-    private final PasswordEncoder passwordEncoder;
-    public CustomAuthenticationProvider(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+    private final SqlUserDetailsService userDetailsService;
+    public CustomAuthenticationProvider(SqlUserDetailsService userDetailsService) {
         this.userDetailsService = userDetailsService;
-        this.passwordEncoder = passwordEncoder;
     }
     
 
@@ -39,7 +35,7 @@ public class CustomAuthenticationProvider implements AuthenticationProvider {
         var user = userDetailsService.loadUserByUsername(username);
 
         // Use passwordEncoder.matches to handle {noop} and other encodings
-        if (user.getUsername().equals(username) && passwordEncoder.matches(password, user.getPassword())) {
+        if (user.getUsername().equals(username) && password.equals(user.getPassword())) {
             return new UsernamePasswordAuthenticationToken(username, password, user.getAuthorities());
         }
 
